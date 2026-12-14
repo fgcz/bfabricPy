@@ -79,7 +79,7 @@ cd bfabric/docs && make html           # local preview
 - **`engine/`** — `EngineSUDS`, the SOAP transport, over the suds library. It is the only engine; `BfabricClientConfig.engine` is vestigial and a config naming any other value fails to load.
 - **`entities/`** — Entity models with `HasOne`/`HasMany` relationship descriptors and lazy loading. `EntityReader` provides ORM-like access with caching (`cache_entities()` context manager).
 - **`results/`** — `ResultContainer` wraps API responses with pagination, error handling, and `to_polars()` conversion.
-- **`utils/cli_integration.py`** — `@use_client` decorator for CLI commands: auto-creates `Bfabric` client, injects config_env/config_file parameters.
+- **`utils/cli_integration.py`** — `@use_client` decorator for CLI commands: auto-creates `Bfabric` client, injects config_env/config_file parameters, and reports user errors (e.g. expired OAuth session) as one `Error:` line. Any other entry point, including a throwaway script, wraps its body in `report_user_errors()` for the same; the library itself raises.
 
 ### CLI (`bfabric_scripts/src/bfabric_scripts/cli/`)
 
